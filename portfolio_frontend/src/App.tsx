@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useCurrentAccount, ConnectButton, useSuiClientQuery } from "@mysten/dapp-kit";
 import { ToastContainer } from "react-toastify";
 import PortfolioView from "./views/PortfolioView";
@@ -155,27 +155,6 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
 };
 
 function App() {
-  // Lightweight console.error filter for noisy wallet logs (optional)
-  useEffect(() => {
-    const originalConsoleError = console.error;
-    console.error = (...args: any[]) => {
-      try {
-        const message = args.map((a) => String(a)).join(" ");
-        if (/wallet|connect|dapp-kit|no wallet/i.test(message)) {
-          console.log("[Suppressed console.error]:", message);
-          return;
-        }
-      } catch {
-        // ignore
-      }
-      originalConsoleError.apply(console, args);
-    };
-
-    return () => {
-      console.error = originalConsoleError;
-    };
-  }, []);
-
   return (
     <Router>
       <Routes>

@@ -7,12 +7,11 @@ import {
 import { Transaction } from "@mysten/sui/transactions";
 import { toast, ToastId } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
-const PACKAGE_ID = "0x1c9d4893b52e3673cbb1c568fe06743e40cfb70a876f6817870202a402ddc477";
-const OWNER_ADDRESS = "0x967ebe2164e054b4954b3c75892ecef4666f5c271bd6b0436ee17c7f60fe422c";
-
-// KNOWN PORTFOLIO OBJECT ID (from your transaction - you should update this with the full ID)
-const KNOWN_PORTFOLIO_OBJECT_ID = "0xaea8c28189494d599a65dd5f3d935d4009ac2cad50f96a5e1123ff7a0744585a";
+import {
+  TESTNET_PACKAGE_ID as PACKAGE_ID,
+  TESTNET_PORTFOLIO_ID as KNOWN_PORTFOLIO_OBJECT_ID,
+  TESTNET_OWNER_ADDRESS as OWNER_ADDRESS,
+} from "../constants";
 
 const RETRY_COUNT = 8;
 const RETRY_DELAY_MS = 1200;

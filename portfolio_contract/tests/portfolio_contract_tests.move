@@ -1,18 +1,26 @@
-/*
 #[test_only]
-module portfolio_contract::portfolio_contract_tests;
-// uncomment this line to import the module
-// use portfolio_contract::portfolio_contract;
+module portfolio::portfolio_tests {
+    use sui::test_scenario;
+    use portfolio::portfolio;
+    use std::string;
+    use std::vector;
 
-const ENotImplemented: u64 = 0;
-
-#[test]
-fun test_portfolio_contract() {
-    // pass
+    #[test]
+    fun test_create_portfolio() {
+        let sender = @0xCAFE;
+        let mut scenario = test_scenario::begin(sender);
+        {
+            portfolio::create(
+                string::utf8(b"Test Name"),
+                string::utf8(b"BS Computer Science"),
+                string::utf8(b"Test University"),
+                string::utf8(b"About me"),
+                vector[string::utf8(b"Move")],
+                string::utf8(b"https://linkedin.com/test"),
+                string::utf8(b"https://github.com/test"),
+                test_scenario::ctx(&mut scenario)
+            );
+        };
+        test_scenario::end(scenario);
+    }
 }
-
-#[test, expected_failure(abort_code = ::portfolio_contract::portfolio_contract_tests::ENotImplemented)]
-fun test_portfolio_contract_fail() {
-    abort ENotImplemented
-}
-*/

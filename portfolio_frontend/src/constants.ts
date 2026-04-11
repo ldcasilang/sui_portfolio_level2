@@ -1,19 +1,23 @@
-// Replace these with YOUR ACTUAL IDs after deployment
-// export const DEVNET_PACKAGE_ID = "0x6331a95a49b3e1cba07fc36d70f9bf2bbc277493fbd92b84dc83afe128f3eefb";
-// export const DEVNET_PORTFOLIO_ID = "0x0";
+// ============================================================
+// Testnet deployment (active)
+// ============================================================
+export const TESTNET_PACKAGE_ID =
+  "0x1c9d4893b52e3673cbb1c568fe06743e40cfb70a876f6817870202a402ddc477";
 
-// For testing, you can use these placeholder IDs
-// export const DEVNET_PACKAGE_ID = "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef";
-// export const DEVNET_PORTFOLIO_ID = "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890";
+export const TESTNET_PORTFOLIO_ID =
+  "0xaea8c28189494d599a65dd5f3d935d4009ac2cad50f96a5e1123ff7a0744585a";
 
-// ✅ Your NEW Testnet Package ID
-export const TESTNET_PACKAGE_ID = "0xb2eeb0e6b02570c6e4c386751800b4d1d8f6a851728e171fcb5bc7ff8d534e94";
+export const TESTNET_OWNER_ADDRESS =
+  "0x967ebe2164e054b4954b3c75892ecef4666f5c271bd6b0436ee17c7f60fe422c";
 
-// ✅ Your NEW Testnet Portfolio Object ID
-export const TESTNET_PORTFOLIO_ID = "0x0f607e3f9f07f7cefb451bfa8129a16b2ebf71438ee84336b198388871d81140";
-
+// ============================================================
+// Mainnet (not yet deployed)
+// ============================================================
 export const MAINNET_PACKAGE_ID = "0x0";
 export const MAINNET_PORTFOLIO_ID = "0x0";
 
+// ============================================================
+// Local / devnet (not yet deployed)
+// ============================================================
 export const LOCAL_PACKAGE_ID = "0x0";
 export const LOCAL_PORTFOLIO_ID = "0x0";

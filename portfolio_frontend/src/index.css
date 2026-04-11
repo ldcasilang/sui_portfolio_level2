@@ -51,15 +51,11 @@
 /* ========== BASE STYLES ========== */
 @layer base {
   * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
     font-family: "Inter", sans-serif;
   }
 
   body {
     @apply bg-sui-dark text-white font-inter;
-    background: #0C1422;
   }
 
   html {
@@ -159,14 +155,6 @@
   }
 
   /* Footer */
-  .move-footer {
-    @apply text-center mt-14 opacity-70 text-sui-14 max-w-[1100px] mx-auto px-4;
-  }
-
-  .move-footer p {
-    @apply leading-loose;
-  }
-
   .custom-footer {
     @apply bg-sui-dark py-8 px-4;
   }
@@ -273,6 +261,44 @@
 
 .pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ========== PAGE LOAD EASE-IN ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s ease-in both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in both;
+}
+
+/* Stagger delay helpers */
+.anim-delay-1 { animation-delay: 0.15s; }
+.anim-delay-2 { animation-delay: 0.30s; }
+.anim-delay-3 { animation-delay: 0.45s; }
+.anim-delay-4 { animation-delay: 0.60s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in {
+    animation: none;
+  }
 }
 
 /* ========== RESPONSIVE DESIGN ========== */

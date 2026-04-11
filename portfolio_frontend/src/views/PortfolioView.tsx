@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSuiClientQuery } from "@mysten/dapp-kit";
-
-// FULL portfolio object ID from your transaction
-const PORTFOLIO_OBJECT_ID = "0xaea8c28189494d599a65dd5f3d935d4009ac2cad50f96a5e1123ff7a0744585a";
-const PACKAGE_ID = "0x1c9d4893b52e3673cbb1c568fe06743e40cfb70a876f6817870202a402ddc477";
+import {
+  TESTNET_PORTFOLIO_ID as PORTFOLIO_OBJECT_ID,
+  TESTNET_PACKAGE_ID as PACKAGE_ID,
+} from "../constants";
 const pollIntervalMs = 5_000;
 
 const defaultPortfolioData = {
@@ -113,8 +113,8 @@ const PortfolioView: React.FC = () => {
       about: fields.about || fields.bio || fields.description || fields.About || fields.about_me || defaultPortfolioData.about,
       linkedin: fields.linkedin || fields.linkedin_url || fields.linkedin_link || fields.LinkedIn || defaultPortfolioData.linkedin,
       github: fields.github || fields.github_url || fields.github_link || fields.GitHub || defaultPortfolioData.github,
-      skills: Array.isArray(fields.skills) ? fields.skills : 
-             Array.isArray(fields.Skills) ? fields.Skills : 
+      skills: Array.isArray(fields.skills) ? fields.skills :
+             Array.isArray(fields.Skills) ? fields.Skills :
              Array.isArray(fields.skill_list) ? fields.skill_list :
              defaultPortfolioData.skills,
     };
@@ -211,6 +211,9 @@ const PortfolioView: React.FC = () => {
     setIsLoading(isFetchingObject);
   }, [isFetchingObject]);
 
+  // Memoised skills array — avoids rebuilding the array on every render
+  const skillItems = useMemo(() => portfolioData.skills, [portfolioData.skills]);
+
   // Debug logging
   useEffect(() => {
     console.log("Current state:", {
@@ -228,7 +231,7 @@ const PortfolioView: React.FC = () => {
       {/* HERO SECTION - KEEPING YOUR EXACT UI */}
       <div className="hero-wrapper">
         <div className="hero">
-          <div className="avatar">
+          <div className="avatar animate-fade-in">
             <img
               src="/profile.png"
               alt="Lady Diane Casilang"
@@ -240,13 +243,13 @@ const PortfolioView: React.FC = () => {
           </div>
 
           <div className="hero-content">
-            <small>Hello! My name is</small>
-            <h1 className="gradient-name">{portfolioData.name}</h1>
-            <p>
+            <small className="animate-fade-in-up">Hello! My name is</small>
+            <h1 className="gradient-name animate-fade-in-up anim-delay-1">{portfolioData.name}</h1>
+            <p className="animate-fade-in-up anim-delay-2">
               <span className="degree">{portfolioData.course}, {portfolioData.school}</span>
             </p>
 
-            <div className="socials">
+            <div className="socials animate-fade-in-up anim-delay-3">
               <a href={portfolioData.linkedin} target="_blank" rel="noreferrer" className="social-btn">
                 <i className="fa-brands fa-linkedin"></i> LinkedIn
               </a>
@@ -322,13 +325,13 @@ const PortfolioView: React.FC = () => {
       </div>
 
       {/* ABOUT + SKILLS SECTION */}
-      <section className="solid-section">
+      <section className="solid-section animate-fade-in-up anim-delay-1">
         <h2 className="section-title">About Me</h2>
         <p>{portfolioData.about}</p>
 
         <h2 className="section-title">Skills</h2>
         <div className="skills">
-          {portfolioData.skills.map((skill, idx) => (
+          {skillItems.map((skill, idx) => (
             <div key={idx} className="skill">{skill}</div>
           ))}
         </div>
@@ -378,7 +381,7 @@ const PortfolioView: React.FC = () => {
       )} */}
 
       {/* MOVE SMART CONTRACTS SECTION */}
-      <div className="move-wrapper">
+      <div className="move-wrapper animate-fade-in-up anim-delay-2">
         <div className="move-card">
           <div className="move-title">
             <img src="/sui-logo.png" alt="Move Logo" className="move-logo" />
@@ -396,7 +399,7 @@ const PortfolioView: React.FC = () => {
       </div>
 
       {/* FOOTER */}
-      <div className="custom-footer">
+      <div className="custom-footer animate-fade-in anim-delay-3">
         <div className="footer-container">
           <div className="footer-logo-section">
             <div className="footer-logos" style={{ display: "flex", justifyContent: "center", gap: 16, alignItems: "center" }}>
